@@ -1,0 +1,13 @@
+[project]
+name = "ecommerce-analytics-agent"
+version = "0.1.0"
+description = "Benchmark grading autonomous analytical conclusions against known causal truth"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "scipy>=1.14"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-timeout>=2.3"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# src and benchmark are added to sys.path by tests/conftest.py

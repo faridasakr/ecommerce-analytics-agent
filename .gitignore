@@ -1,0 +1,22 @@
+# Secrets — must never be committed
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Generated artefacts
+data/warehouse.db
+# NEVER commit: the answer key
+data/ground_truth/
+
+# results/ is committed EXCEPT the model cache — the deployed app reads
+# comparison.csv, grades.jsonl and the per-system run files from the repo.
+results/cache/
+results/archive/
+results/quota_observed.jsonl
