@@ -241,8 +241,15 @@ def main() -> int:
     failures = []
     with tempfile.TemporaryDirectory(prefix="mutate-") as tmp:
         base = Path(tmp) / "base"
-        for sub in ("src", "tests", "data", "benchmark"):
-            shutil.copytree(ROOT / sub, base / sub)
+        # Every directory a test imports from, plus the files the README and
+        # app-contract tests read. Missing one makes the BASELINE fail, which
+        # is loud — but only if the harness is actually run after adding tests.
+        for sub in ("src", "tests", "data", "benchmark", "app", "results"):
+            if (ROOT / sub).exists():
+                shutil.copytree(ROOT / sub, base / sub)
+        for f in ("README.md", ".gitignore"):
+            if (ROOT / f).exists():
+                shutil.copy2(ROOT / f, base / f)
 
         code, out = run_suite(base)
         if code != 0:

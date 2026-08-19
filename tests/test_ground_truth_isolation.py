@@ -197,6 +197,11 @@ def test_ground_truth_and_env_are_git_ignored():
     """
     import subprocess
 
+    inside = subprocess.run(["git", "rev-parse", "--git-dir"],
+                            cwd=schema.PROJECT_ROOT, capture_output=True)
+    if inside.returncode != 0:
+        pytest.skip("not a git repository (e.g. the mutation scratch copy)")
+
     for target in (schema.GROUND_TRUTH_FILE, schema.PROJECT_ROOT / ".env"):
         proc = subprocess.run(
             ["git", "check-ignore", "-q", str(target)],
