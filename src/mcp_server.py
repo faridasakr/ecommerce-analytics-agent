@@ -239,8 +239,10 @@ def run_python(code: str, timeout_s: int = PYTHON_TIMEOUT_S) -> dict:
 def tool_schemas() -> list[dict]:
     """JSON-schema declarations for the four tools.
 
-    Systems B and C receive this identical list, so the tool surface cannot
-    differ between them (invariant 2).
+    Only system C receives this list — it is the one system that chooses its
+    own tool calls. B calls run_sql directly from its fixed workflow and is
+    never shown the tool surface, and A has no tool access at all. That
+    difference is deliberate and is the benchmark's independent variable.
     """
     return [
         {"name": "list_tables",

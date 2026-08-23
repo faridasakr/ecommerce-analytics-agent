@@ -28,7 +28,10 @@ def task_prompt(task: dict) -> str:
     """Return the agent-visible text for *task*: the question, and nothing else.
 
     Deliberately does not accept a formatting template. Any additional context
-    a system needs (schema, tool list) belongs in that system's own prompt,
-    where it is identical across all three systems per invariant 2.
+    a system needs (schema text, tool declarations) belongs in that system's
+    own prompt, because those legitimately differ between systems — tool access
+    is the independent variable. What this function guarantees is narrower and
+    absolute: the task text every system sees is the question and nothing of
+    the answer.
     """
     return task["question"]

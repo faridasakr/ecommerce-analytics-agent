@@ -1,14 +1,17 @@
 """System C — autonomous agent: discover -> plan -> act -> verify -> answer.
 
-Unlike B, the sequence is not fixed: the agent chooses which tools to call and
-when to stop. It sees the same four tools and the same database as B
-(invariant 2); the only difference is orchestration, which is the variable the
-whole benchmark exists to isolate.
+Unlike B, neither the sequence nor the tool set is fixed: C is handed all four
+tool schemas and chooses which to call and when to stop, where B only ever
+issues the one SQL query its workflow prescribes. Tool access and orchestration
+both differ, and both are part of the independent variable. What is held
+constant is the model, the database, the task set and the enforced tool-layer
+limits.
 
 Deviation from the planned architecture, flagged deliberately: this is a
 hand-written loop rather than LangGraph. LangGraph brings its own model
-bindings, which would put system C on a different provider path from A and B
-and quietly break invariant 2 — the one thing the comparison cannot survive.
+bindings, which would put system C on a different provider path from A and B.
+The model must stay constant across systems (invariant 2); it is one of the
+few things the comparison cannot survive varying.
 The loop below is ~150 lines and keeps all three systems on one llm.py.
 
 Invariant 4 applies to tool failures: a failing tool gets one correction, then

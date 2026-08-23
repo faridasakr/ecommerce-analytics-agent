@@ -39,8 +39,20 @@ conclusion correctness (0.355 vs 0.408).
 and stored with the query that produced it. Systems receive only the question
 text; the answer key is unreachable to them.
 
-All three systems use **the same four tools, the same database, and the same
-model**. The only variable is orchestration.
+All three share the same model and generation config, the same database, the
+same task set, and the same tool-layer safety constraints. What differs — by
+design — is **tool access and orchestration**. That difference is the
+independent variable, not a confound:
+
+| System | Tool access |
+|---|---|
+| A | **none** — schema in the prompt, no database access |
+| B | one constrained SQL path, invoked by the workflow rather than chosen by the model |
+| C | autonomous access to all four tools, called at its own discretion |
+
+A is a deliberate floor. It establishes what an ungrounded model produces on
+these questions, so B and C are measured against something real rather than
+against nothing.
 
 ### The four planted traps
 

@@ -164,7 +164,8 @@ def schema_prompt() -> str:
 
     Derived from the same TABLES contract the warehouse is built from, so a
     schema change cannot leave one system describing a stale shape. All three
-    systems receive this identical text (invariant 2).
+    systems embed this identical text in their prompts — the schema
+    description is held constant even though tool access is not.
     """
     lines = ["Tables in the e-commerce warehouse (SQLite):", ""]
     for name, cols in TABLES.items():

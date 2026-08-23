@@ -42,8 +42,8 @@ comparison, grades, runs = load(dc.fingerprint())
 grade_idx = {(g["system"], g["task_id"]): g for g in grades}
 
 st.title("Does agentic complexity beat a fixed workflow?")
-st.caption("38 tasks · qwen3:14b · three systems, same tools, same database — "
-           "only orchestration differs")
+st.caption("38 tasks · qwen3:14b · same model, database and tasks for all three "
+           "— tool access and orchestration differ by design")
 
 tab_table, tab_trace = st.tabs(["Comparison", "Trace browser"])
 

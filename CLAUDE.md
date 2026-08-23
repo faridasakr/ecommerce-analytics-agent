@@ -42,7 +42,7 @@ Settle this on day one; it shapes the runner.
 
 1. **The agent must not be able to read the ground truth.** `data/ground_truth/` is never mounted, never in the MCP server's exposed paths, never reachable through the Python tool. The grading harness reads it out of band, in a process the agent cannot touch. **If the agent can read the answer key, the entire benchmark is worthless.** Guard this with a test.
 
-2. **All three systems use the same tools and the same database.** The comparison is only meaningful if the only variable is orchestration.
+2. **Model, database, task set and tool-layer safety are held constant across all three systems.** Tool access and orchestration are NOT constant — they are the independent variable. A is schema-only with no tools, B has a single constrained SQL path chosen by the workflow rather than the model, and C has autonomous access to all four tools. The schema-only baseline is a deliberate floor that establishes what an ungrounded model produces, not an oversight. The comparison is meaningful because everything *else* is pinned: same model and generation config, same warehouse, same tasks, same enforced limits.
 
 3. **Safety constraints live at the tool layer, not the prompt.** Read-only SQL, query timeouts, row caps, sandboxed Python with no network. Prompt-level restrictions are suggestions; tool-level ones are guarantees.
 
