@@ -180,7 +180,7 @@ If the agent can read the answer key, the benchmark is worthless. So:
 A guard that passes because its check silently matched nothing is worse than no
 guard. Every safety constraint is deliberately broken and confirmed to fail:
 **19 mutations, all caught** (`python tests/mutate_isolation.py`), alongside
-**67 tests**.
+**76 tests**.
 
 Two of those mutations existed only because the first versions were
 mis-targeted and passed against broken code — `M10` was caught by a second

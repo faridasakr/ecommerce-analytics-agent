@@ -247,7 +247,7 @@ def main() -> int:
         for sub in ("src", "tests", "data", "benchmark", "app", "results"):
             if (ROOT / sub).exists():
                 shutil.copytree(ROOT / sub, base / sub)
-        for f in ("README.md", ".gitignore"):
+        for f in ("README.md", "CLAUDE.md", ".gitignore"):
             if (ROOT / f).exists():
                 shutil.copy2(ROOT / f, base / f)
 

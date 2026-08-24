@@ -29,7 +29,7 @@ The headline deliverable, filled with real numbers (`results/comparison.csv`):
 **Complete.** All three systems are scored on the same 38 tasks, the comparison table is filled, and the negative result above is documented in `README.md`.
 
 - 11 commits; published at `github.com/faridasakr/ecommerce-analytics-agent`
-- 75 tests passing; 19 mutations caught by `tests/mutate_isolation.py`
+- 76 tests passing; 19 mutations caught by `tests/mutate_isolation.py`
 - 38 benchmark tasks, every expected answer recomputed from the warehouse on each test run
 - Results in `results/`: per-system run files, `grades.jsonl`, `comparison.csv`
 - Streamlit app in `app/` (comparison table + trace browser), not yet deployed
