@@ -3,6 +3,8 @@
 A benchmark that grades an autonomous data-science agent's **conclusions**
 against known causal truth — not whether its SQL executed.
 
+**[Explore the results →](https://ecommerce-analytics-agent-hqmdmgmu9naujbkmpnzl74.streamlit.app)** · [The app](#the-app)
+
 The warehouse is generated, so the true effects are known. That makes it
 possible to ask the question most agent evaluations cannot: **how often does an
 autonomous system reach a conclusion the data does not support?**
@@ -186,6 +188,34 @@ Two of those mutations existed only because the first versions were
 mis-targeted and passed against broken code — `M10` was caught by a second
 validation layer rather than the one under test, and `M12` mutated an
 optimisation rather than the actual row cap.
+
+## The app
+
+**[ecommerce-analytics-agent.streamlit.app](https://ecommerce-analytics-agent-hqmdmgmu9naujbkmpnzl74.streamlit.app)**
+
+An explorer for results already produced by the benchmark — **not a live
+agent**. It reads the committed artefacts in `results/`; nothing in it calls a
+model, queries the warehouse, or runs a system. Two tabs:
+
+- **Comparison** — the headline table, the refusal split by grounding, all six
+  grading dimensions, cost per system, and accuracy by task class.
+- **Trace browser** — pick any of the 38 tasks and see what A, B and C each
+  answered side by side, with tool-call counts, B's SQL, and C's full tool
+  trace including which calls failed.
+
+The trace browser is the more useful of the two: it is where C's habit of
+declining causal questions without ever querying is visible task by task,
+rather than as an aggregate number.
+
+Run it locally:
+
+```bash
+streamlit run app/main.py
+```
+
+Hosted on Streamlit Community Cloud, which sleeps an app after a period of
+inactivity. If you land on a "this app has gone to sleep" page, the wake
+button takes about a minute.
 
 ---
 

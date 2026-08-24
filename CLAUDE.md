@@ -32,9 +32,9 @@ The headline deliverable, filled with real numbers (`results/comparison.csv`):
 - 76 tests passing; 19 mutations caught by `tests/mutate_isolation.py`
 - 38 benchmark tasks, every expected answer recomputed from the warehouse on each test run
 - Results in `results/`: per-system run files, `grades.jsonl`, `comparison.csv`
-- Streamlit app in `app/` (comparison table + trace browser), not yet deployed
+- Streamlit app in `app/` (comparison table + trace browser), deployed at https://ecommerce-analytics-agent-hqmdmgmu9naujbkmpnzl74.streamlit.app
 
-Remaining optional work: deploy the app to Streamlit Cloud; re-run against a frontier model to quantify the local-model gap.
+Remaining optional work: re-run against a frontier model to quantify the local-model gap; `system_b.py` and `system_c.py` currently have no unit tests (they are exercised only by full benchmark runs).
 
 ## Settled decisions
 
